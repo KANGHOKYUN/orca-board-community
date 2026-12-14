@@ -1,0 +1,73 @@
+name: macOS installer
+
+on:
+  workflow_dispatch:
+  push:
+    branches: ['**']
+    paths:
+      - .github/workflows/macos.yml
+      - src-tauri/tauri.conf.json
+
+permissions:
+  contents: read
+
+jobs:
+  universal:
+    runs-on: macos-15
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+      - name: Install build dependencies
+        run: |
+          rustup toolchain install stable --profile minimal --target aarch64-apple-darwin,x86_64-apple-darwin
+          rustup default stable
+          npm ci
+      - name: Package both architectures
+        env:
+          APPLE_SIGNING_IDENTITY: '-'
+        run: |
+          npm run desktop:mac
+          git diff --exit-code -- package-lock.json src-tauri/Cargo.lock server/Cargo.lock
+      - name: Check the installed app in the disk image
+        shell: bash
+        run: |
+          set -euo pipefail
+          version=$(node -p "require('./package.json').version")
+          identifier=$(node -p "require('./src-tauri/tauri.conf.json').identifier")
+          images=(src-tauri/target/universal-apple-darwin/release/bundle/dmg/*.dmg)
+          test "${#images[@]}" = 1
+          image="Orca-Board-$version-macOS-Universal.dmg"
+          cp "${images[0]}" "$image"
+          hdiutil verify "$image"
+          mount=$(mktemp -d)
+          hdiutil attach -readonly -nobrowse -mountpoint "$mount" "$image"
+          trap 'hdiutil detach "$mount"' EXIT
+          app="$mount/Orca Board.app"
+          plist="$app/Contents/Info.plist"
+          test "$(plutil -extract CFBundleShortVersionString raw "$plist")" = "$version"
+          test "$(plutil -extract CFBundleIdentifier raw "$plist")" = "$identifier"
+          binary=$(plutil -extract CFBundleExecutable raw "$plist")
+          lipo "$app/Contents/MacOS/$binary" -archs
+          lipo "$app/Contents/MacOS/$binary" -verify_arch arm64 x86_64
+          codesign --verify --deep --strict --verbose=2 "$app"
+          resources="$app/Contents/Resources"
+          cmp LICENSE "$resources/LICENSE.txt"
+          cmp src-tauri/gen/THIRD-PARTY.txt "$resources/THIRD-PARTY.txt"
+          grep -Fq 'Copyright (c) Steven Sheldon' "$resources/THIRD-PARTY.txt"
+          grep -Fq 'https://static.crates.io/crates/selectors/' "$resources/THIRD-PARTY.txt"
+          for lang in ko en; do test -s "$app/Contents/Resources/INSTALL.$lang.txt"; done
+          shasum -a 256 "$image" > macOS-SHA256.txt
+      - uses: actions/upload-artifact@v6
+        with:
+          name: macOS-universal
+          path: |
+            Orca-Board-*-macOS-Universal.dmg
+            macOS-SHA256.txt
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 7

@@ -1,0 +1,25 @@
+.card.reef[data-habitat=stars]{
+  --mint:#c9c0ff;--soft:#b1bddd;--ink:#fcfaff;
+  color:var(--ink);background:#070c21;box-shadow:0 0 0 1px #b0b3ed36;
+}
+.reef[data-habitat=stars] .reef-top{background:linear-gradient(110deg,#111834,#10122b);box-shadow:inset 0 -1px #c4c1f41a}
+.reef[data-habitat=stars] .reef-summary,.reef[data-habitat=stars] .reef-detail small{color:#c7cde7}
+.reef[data-habitat=stars] :is(.reef-actions button,.reef-live){color:#d9ddff;border-color:#c4c9ff33}
+.reef[data-habitat=stars] .reef-on{color:#a9ffd6}
+.reef[data-habitat=stars] .reef-ocean{height:clamp(460px,44cqw,670px)}
+.reef[data-habitat=stars] .reef-ocean::after{background:linear-gradient(0deg,#070c21 0%,#070c217d 10%,transparent 23%)}
+.reef[data-habitat=stars] .reef-bubble{background:#0d1230ec}
+.reef[data-habitat=stars] .card-footer{background:#10132b;--primary:#cbc1ff;--muted:#343758}
+.reef[data-habitat=stars] .reef-detail em,.reef[data-habitat=stars] h2 em{color:#ead2a2}
+.reef[data-habitat=stars] .reef-ocean .habitat-tools{background:#0d1230a6;color:#eae9ff}
+.reef[data-habitat=stars] .reef-fauna span{background:#0d1230ba;text-shadow:0 1px 3px #0009}
+.reef[data-habitat=stars] .reef-fauna [data-running=true]{background:#fff0bc;color:#151429;text-shadow:none;box-shadow:0 0 10px #fff1a875}
+.constellation-chat{background:radial-gradient(ellipse at 65% 110%,#17133d,transparent 72%),#070c21}
+.constellation-chat .nm4-belt{padding-top:4px}
+.constellation-chat .nm4-minor .nm4-space{color:#eef1ff;min-width:0}
+.constellation-chat .nm4-minor .nm4-figure{height:43px}
+.constellation-chat .nm4-space:focus-visible{outline-offset:-2px}
+@container(max-width:560px){
+  .reef[data-habitat=stars] .reef-ocean{height:422px}
+  .constellation-chat .nm4-minor .nm4-figure{height:32px}
+}

@@ -1,0 +1,32 @@
+@import 'tailwindcss/theme.css' layer(theme);
+@import 'tailwindcss/utilities.css' layer(utilities) source(none);
+@source './Connect.tsx';
+@source '../ui';
+
+@theme inline {
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-foreground: var(--foreground);
+  --color-background: var(--background);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-ring: var(--ring);
+}
+
+@layer base {
+  [data-slot="empty"] {
+    --primary: #61efb6;
+    --primary-foreground: #0b0e12;
+    --background: #101519;
+    --foreground: #edf2f3;
+    --muted: #1d272e;
+    --muted-foreground: #a5b1bf;
+    --border: #2b353f;
+    --ring: var(--primary);
+    background: var(--primary-foreground);
+    color: var(--foreground);
+  }
+  [data-slot="empty"] * { margin: 0; border: 0 solid; }
+  [data-slot="empty"] button { font: inherit; color: inherit; cursor: pointer; }
+}

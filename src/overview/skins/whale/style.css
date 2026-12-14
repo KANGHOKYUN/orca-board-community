@@ -1,0 +1,116 @@
+.nm4.card {
+  container-type:inline-size;
+  padding:0;
+  gap:0;
+  background:#090e20;
+  box-shadow:0 0 0 1px #abbfff3b;
+}
+.nm4 .nm4-night { position:relative; isolation:isolate; overflow:hidden; color:#fafaff; }
+.nm4 .nm4-sky { position:absolute; inset:-15px; z-index:-1; pointer-events:none; }
+.nm4 .nm4-sky canvas { width:100%; height:100%; position:absolute; inset:0; transform:translate(var(--dx,0),var(--dy,0)); transition:transform 1s ease-out; }
+.nm4 .nm4-sky canvas+canvas { transform:translate(calc(var(--dx,0px) * -1),calc(var(--dy,0px) * -1)); transition-duration:.6s; }
+.nm4 .nm4-sky::after { content:''; position:absolute; inset:0; background:linear-gradient(#040819e6,transparent 26%,transparent 60%,#060d23dc 95%); }
+.nm4 .nm4-head { padding:18px 22px 0; display:grid; grid-template-columns:1fr auto; gap:4px 8px; align-items:center; position:relative; z-index:1; }
+.nm4 .nm4-title { font-size:16px; font-weight:600; letter-spacing:-.4px; }
+.nm4 .nm4-title span { font-weight:500; color:#bfccf1; margin-left:3px; }
+.nm4 #map-live { display:flex; font-weight:500; align-items:center; justify-content:end; gap:6px; font-size:12px; color:#ccd6ef; }
+.nm4 #map-live.nm4-hot { color:#8ff9de; }
+.nm4 #map-desc { grid-column:1/-1; display:flex; flex-wrap:wrap; font-size:12px; color:#bac7e2; line-height:18px; }
+.nm4 #map-desc span+span::before { content:'·'; padding:0 7px; color:#a3b2d9; }
+.nm4 #cv.nm4-stage { height:clamp(305px,47cqi,385px); position:relative; touch-action:auto; cursor:default; }
+.nm4 #cv.nm4-wide { height:clamp(365px,58cqi,480px); }
+.nm4 .nm4-space {
+  border:0; background:none; padding:0; appearance:none; cursor:pointer; border-radius:12px;
+  color:#fff; font:inherit; display:flex; align-items:center; flex-direction:column;
+  justify-content:center; text-align:center; min-width:0; isolation:isolate; outline-offset:2px;
+}
+.nm4 .nm4-space:focus-visible { outline:2px solid #9ee8ff; }
+.nm4 .nm4-stage .nm4-space { position:absolute; width:22%; height:48%; }
+.nm4 .nm4-stage .nm4-slot0 { width:51%; height:96%; left:24%; top:2%; }
+.nm4 .nm4-stage .nm4-slot1 { left:2%; top:-1%; }
+.nm4 .nm4-stage .nm4-slot2 { right:2%; top:20%; }
+.nm4 .nm4-stage .nm4-slot3 { left:2%; bottom:3%; }
+.nm4 .nm4-count1 .nm4-slot0 { width:84%; left:8%; }
+.nm4 .nm4-count2 .nm4-slot0 { width:64%; left:30%; }
+.nm4 .nm4-count2 .nm4-slot1 { width:26%; top:25%; }
+.nm4 .nm4-count3 .nm4-slot1 { top:9%; }
+.nm4 .nm4-count3 .nm4-slot2 { top:35%; }
+.nm4 .nm4-dial { width:90%; height:85%; position:absolute; top:-1%; color:#f4d8a0; opacity:.66; z-index:-1; animation:nm4-turn 180s linear infinite; }
+.nm4 .nm4-running .nm4-dial { animation-duration:85s; }
+.nm4 .nm4-running .nm4-dial circle:first-child { stroke-dasharray:8 4 1 5; }
+.nm4 .nm4-running .nm4-figure .nm4-stream { animation:nm4-flow 5s linear infinite; }
+.nm4 .nm4-running .nm4-figure .nm4-stream:nth-child(even) { animation-duration:6.8s; }
+.nm4 .nm4-night.nm4-still { --dx:0px!important; --dy:0px!important; }
+.nm4 .nm4-figure {
+  width:92%; height:61%; color:var(--color); overflow:visible;
+  animation:nm4-drift 9s var(--delay) ease-in-out infinite alternate;
+  transition:scale .35s,filter .35s;
+}
+.nm4 .nm4-slot0 .nm4-figure { width:100%; height:76%; }
+.nm4 .nm4-cross { animation:nm4-glint 2.5s ease-in-out infinite alternate; }
+.nm4 .nm4-running .nm4-figure { animation-duration:4.2s; filter:drop-shadow(0 0 5px color-mix(in srgb,var(--color) 36%,transparent)); }
+.nm4 .nm4-running .nm4-cross { animation-duration:1.6s; }
+.nm4 .nm4-beam { animation:nm4-flow 3s linear infinite; }
+.nm4 .nm4-space.nm4-over .nm4-figure { scale:1.048; filter:drop-shadow(0 0 5px color-mix(in srgb,var(--color) 46%,transparent)) brightness(1.12); }
+.nm4 .nm4-name,.nm4 .nm4-state { text-shadow:0 1px 3px #020414,0 0 6px #020414,0 0 10px #030823; }
+.nm4 .nm4-name { display:flex; gap:4px; max-width:100%; align-items:center; font-size:13px; font-weight:600; line-height:19px; margin-top:5px; }
+.nm4 .nm4-name span { text-overflow:ellipsis; white-space:nowrap; overflow:hidden; }
+.nm4 .nm4-minor .nm4-waiting .nm4-name::before { content:''; width:5px; height:5px; border-radius:50%; border:1px solid #d6dcf9; flex-shrink:0; }
+.nm4 .nm4-minor .nm4-waiting .nm4-figure { opacity:.69; }
+.nm4 .nm4-name b { color:#ffc2b0; }
+.nm4 .nm4-slot0 .nm4-name { font-size:17px; line-height:23px; margin-top:-1%; color:#fff4d9; }
+.nm4 .nm4-state { font-size:11px; display:flex; gap:3px; align-items:center; color:#e0eaff; line-height:17px; }
+.nm4 .nm4-slot0 .nm4-state { font-size:13px; margin-top:3px; }
+.nm4 .nm4-state span { color:#dce3fa; }
+.nm4 .nm4-on { color:#8afde3; font-weight:600; }
+.nm4 .nm4-lead { color:#a4e5ff; }
+.nm4 .nm4-alert { color:#ffb5a6; }
+.nm4 .nm4-lead i { width:10px; height:10px; border:1px dashed; border-radius:50%; animation:nm4-turn 6s linear infinite; }
+.nm4 .nm4-belt { padding:0 21px 17px; }
+.nm4 .nm4-divider { display:flex; align-items:center; gap:6px; color:#bfcbeb; font-size:12px; margin-bottom:6px; }
+.nm4 .nm4-divider::after { content:''; margin-left:7px; flex:1; height:1px; background:linear-gradient(90deg,#b5cdff42,#b5cdff14); }
+.nm4 .nm4-minor { display:grid; grid-template-columns:repeat(var(--cols),minmax(0,1fr)); gap:10px 5px; }
+.nm4 .nm4-minor .nm4-space { justify-content:flex-start; }
+.nm4 .nm4-minor .nm4-name { font-size:12px; font-weight:500; color:#e2eaff; margin-top:3px; }
+.nm4 .nm4-minor .nm4-figure { height:39px; max-width:90%; }
+.nm4 .nm4-info { position:absolute; z-index:2; pointer-events:none; inset:9px 12px auto; padding:8px 12px; font-size:12px; background:#0c142b; border:1px solid #a0ccff40; border-radius:9px; overflow-wrap:anywhere; color:#d3e4ff; }
+.nm4 .nm4-info strong { display:block; max-height:60px; overflow:hidden; font-size:14px; color:white; }
+.nm4 .card-footer .slider:focus-visible .slider-thumb { box-shadow:0 0 0 4px #73d8ff7a; }
+.nm4 .card-footer { background:#10152a; border-top:1px solid #a0bcff22; }
+.nm4 .card-footer .card-desc { font-size:12px; color:#bdc8df; font-variant-numeric:tabular-nums; }
+.nm4 .card-footer .btn { background:#202940; border-color:#93adff38; font-size:13px; }
+.nm4 .card-footer .btn.on { background:#e5edff; color:#08112a; }
+.nm4 .card-footer .btn:hover { box-shadow:0 0 0 1px #a3c6ff; }
+.nm4 .slider-range { background:linear-gradient(90deg,#8784e9,#99d9ff); }
+.nm4 .slider-thumb { background:#e2f5ff; border-color:#e2f5ff; box-shadow:0 0 10px #84cfff; }
+@keyframes nm4-turn { to { transform:rotate(360deg); } }
+@keyframes nm4-flow { to { stroke-dashoffset:-99; } }
+@keyframes nm4-glint { from { opacity:.55 } to { opacity:1; transform:scale(1.21); } }
+@keyframes nm4-drift { from { transform:translateY(-1.5px) rotate(-.5deg); } to { transform:translateY(1.5px) rotate(.5deg); } }
+.nm4 .nm4-still *, .nm4:has(.nm4-still) .card-footer * { animation:none!important; transition:none!important; }
+.nm4 .nm4-still .nm4-space.nm4-over .nm4-figure { scale:1; }
+@container (max-width:575px) {
+  .nm4 .nm4-head { padding:15px 14px 0; }
+  .nm4 .nm4-title { font-size:14px; }
+  .nm4 #map-live { font-size:11px; gap:4px; }
+  .nm4 #cv.nm4-stage { height:clamp(358px,94cqi,435px); }
+  .nm4 .nm4-stage .nm4-space { height:33%; width:30%; inset:auto auto 1% 2%; }
+  .nm4 .nm4-stage .nm4-slot0 { height:65%; width:94%; top:0; left:3%; }
+  .nm4 .nm4-count1 .nm4-slot0 { height:94%; }
+  .nm4 .nm4-stage .nm4-slot2 { left:35%; }
+  .nm4 .nm4-stage .nm4-slot3 { left:68%; }
+  .nm4 .nm4-count2 .nm4-slot1 { left:35%; }
+  .nm4 .nm4-count3 .nm4-slot1 { left:14%; }
+  .nm4 .nm4-count3 .nm4-slot2 { left:56%; }
+  .nm4 .nm4-belt { padding:4px 13px 13px; }
+  .nm4 .nm4-name { font-size:12px; }
+  .nm4 .nm4-state { font-size:10px; }
+  .nm4 .nm4-minor { grid-template-columns:repeat(min(3,var(--cols)),minmax(0,1fr)); }
+  .nm4 .nm4-minor .nm4-figure { height:30px; }
+  .nm4 .card-footer { padding:12px; gap:9px; flex-wrap:wrap; }
+  .nm4 .card-footer .btn { padding:0 9px; font-size:12px; }
+  .nm4 .card-footer .slider { min-width:57px; }
+  .nm4 .card-footer .card-desc { margin-left:auto; font-size:11px; }
+  .nm4 .nm4-sky canvas { width:140%; left:-20%; }
+  .nm4 .nm4-stage .nm4-slot0 .nm4-dial { top:-2%; height:83%; }
+}

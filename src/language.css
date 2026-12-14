@@ -1,0 +1,15 @@
+.language-switch.btn {
+  display: inline-flex;
+  flex: none;
+  gap: 5px;
+  align-items: center;
+  justify-content: center;
+  padding: 4px 6px;
+  font-size: 12px;
+  white-space: nowrap;
+  border-radius: 5px;
+}
+.language-switch:hover { background: #8399a522; }
+@media (max-width: 760px) {
+  .language-switch.btn svg { display: none; }
+}

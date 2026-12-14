@@ -1,0 +1,64 @@
+.nm9.worldtree{
+  --nm9-ink:#1d3832;
+  --nm9-hot:#9a4312;
+  --nm9-rule:#4b675b36;
+  background:radial-gradient(ellipse at 46% 38%,#fffcf2 7%,#f6f2e4 62%,#ece6d4);
+  color:var(--nm9-ink)
+}
+.nm9.worldtree .nm9-plate{height:clamp(360px,51cqw,658px);overflow:hidden}
+.nm9.worldtree .nm9-field{margin:0}
+.nm9.worldtree .nm9-caption em{color:#795f34}
+.nm9.worldtree .nm9-name i,.nm9.worldtree .nm9-head i{color:#8b6939}
+.nm9.worldtree .nm9-note{color:#425c50}
+.nm9.worldtree .nm9-item[data-marked=true]{background:#ede3c9;box-shadow:inset 0 0 0 1px #a98e5742}
+.nm9.worldtree .nm9-item[data-lit=true] :is(i,b,.nm9-note span){color:#983a10}
+@container (max-width:615px){
+  .nm9.worldtree .nm9-plate{height:clamp(265px,84cqw,443px)}
+}
+@container (max-width:425px){
+ .nm9.worldtree .nm9-caption em{display:none}
+}
+.tree-book.card{padding:0;gap:0;--ink:#eff8ff;--mint:#8cf6e9;background:#08142b;border:1px solid #273c60;box-shadow:none}
+.tree-book .arbor-bar,.arbor-title{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.tree-book .arbor-bar{background:linear-gradient(115deg,#172548,#09152b);padding:13px 18px;color:#f6f8ff}
+.arbor-title{margin-right:auto;gap:8px}
+.arbor-title svg{color:#81f9dd}
+.arbor-title strong{font-size:17px;letter-spacing:-.05em}
+.arbor-title span{color:#b3ccd9;font-size:13px;padding-left:6px}
+.arbor-bar .tabs{font-size:12px;background:#091530;border:1px solid #b8d4ff33}
+.tree-book .arbor-bar .tabs{gap:3px;height:auto;min-height:32px}
+.tree-book .arbor-bar .tabs button{display:inline-flex;align-items:center;gap:5px;padding:5px 8px;border:0;background:none;border-radius:6px;color:inherit;font:inherit;cursor:pointer}
+.tree-book .arbor-bar .tabs button:hover{background:#ffffff10;color:#fff}
+.tree-book .arbor-bar .tabs button:focus-visible{outline:2px solid #a5e5c8}
+.tree-book .arbor-bar .tabs button[aria-pressed=true]{color:#e4fcff;background:#274564}
+.arbor-bar button:disabled{opacity:.5}
+.arbor-fallback{color:#e8d5ac;background:#133039;padding:6px 18px;font-size:12px}
+.tree-atlas .nm9.card{border-radius:0}
+.card.reef[data-habitat=grove] .reef-ocean{height:clamp(530px,51cqw,720px)}
+.tree-book .arbor-space::after{background:linear-gradient(0deg,#040e23f7,transparent 17%)}
+.arbor-stage{position:absolute;inset:0;overflow:hidden}
+.tree-book .arbor-stage .arbor-fruit{position:absolute;top:0;left:0;display:grid;place-items:center;
+  border:1px solid #96dafb;box-shadow:0 0 0 2px #00163999,0 0 12px #5aabfb7f,inset 0 0 8px #b5f8ff47;
+  border-radius:50%;width:26px;height:26px;will-change:transform;background:radial-gradient(circle at 40% 27%,#265681,#06142f);color:#ecfffa;
+  font-size:12px;font-weight:620;cursor:pointer;touch-action:none}
+.tree-book .arbor-stage .arbor-fruit[data-background=true]:not([data-hot=true],[aria-pressed=true],:focus-visible){opacity:.63}
+.tree-book .arbor-stage .arbor-fruit:is([data-hot=true],[data-growing=true],:focus-visible){
+  background:radial-gradient(circle at 38% 24%,#f0ffff,#8fffea 48%,#49ced9);border-color:#eefffe;color:#06243b;box-shadow:0 0 0 3px #00657888,0 0 16px #31ffe8}
+.tree-book .arbor-stage .arbor-fruit[aria-pressed=true]{
+  z-index:1;background:#fff1bd;color:#163c32;outline:1px solid #ffe3a0;outline-offset:4px;
+  box-shadow:0 0 0 3px #09382ec9,0 0 22px 6px #ffbd598c}
+.tree-book .arbor-stage .arbor-fruit[data-alert=true]::after{content:'?';position:absolute;right:-8px;top:-6px;background:#f9d29d;color:#181e19;border-radius:50%;width:14px;height:14px}
+.arbor-caption{position:absolute;inset:auto 20px 14px;pointer-events:none;z-index:103;display:flex;align-items:baseline;flex-wrap:wrap;column-gap:13px;color:#eefaff;font-size:14px;text-shadow:0 1px 4px #06132b}
+.arbor-caption b{max-width:100%;text-overflow:ellipsis;white-space:nowrap;overflow:hidden}
+.arbor-caption span{font-size:12px;color:#b1c7e3}
+.tree-book .card-footer{--primary:#89e7ff;--muted:#2b3a5a}
+.tree-book.tree-atlas .card-footer{--primary:#264642;--muted:#b0bca4}
+.tree-book.reef[data-habitat=grove] .reef-ocean .habitat-tools{color:#e1f6ff;background:#061333ce}
+@container(max-width:650px){
+  .card.reef[data-habitat=grove] .reef-ocean{height:clamp(374px,100cqw,525px)}
+  .tree-book .arbor-bar{padding:12px;gap:7px}
+  .arbor-title{width:100%}
+  .arbor-title span{font-size:12px}
+  .arbor-caption{inset:auto 12px 10px;display:grid;gap:2px}
+  .tree-book .arbor-bar .tabs button{font-size:11px;padding-inline:4px}
+}

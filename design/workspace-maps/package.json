@@ -1,0 +1,14 @@
+{
+  "name": "orca-board-map-skins",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "vite build",
+    "test": "tsx --test *.test.js"
+  },
+  "dependencies": {
+    "three": "0.182.0"
+  }
+}

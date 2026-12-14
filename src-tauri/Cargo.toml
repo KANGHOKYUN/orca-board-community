@@ -1,0 +1,24 @@
+[package]
+name = "orca-board-desktop"
+version = "0.2.2"
+license = "MIT"
+edition = "2024"
+publish = false
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+orca-board = { path = "../server", default-features = false }
+tauri = { version = "2", features = [] }
+tauri-plugin-single-instance = "2"
+rfd = "0.17"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tokio = { version = "1", features = ["sync", "time"] }
+
+[dev-dependencies]
+tempfile = "3"
+
+[profile.release]
+strip = true

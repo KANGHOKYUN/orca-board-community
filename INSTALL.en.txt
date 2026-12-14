@@ -1,0 +1,28 @@
+Orca Board  |  Windows x64 and macOS Universal
+
+Orca Board is an independent companion app for Orca. It is not affiliated
+with or endorsed by Stably AI. Orca must be installed separately.
+
+Verify the source and SHA-256 checksum of the installer. The Windows installer
+is unsigned. The macOS app has an ad hoc signature and is not notarized by Apple.
+
+Installation
+1. Install and start Orca on this computer.
+2. On Windows, run the setup program and open Orca Board from the Start menu.
+   The installer may need internet access to install WebView2.
+   On macOS, open the DMG, drag Orca Board to Applications, then open it there.
+3. Choose EN on the connection screen or the toolbar to switch to English.
+
+Connection
+If Orca is still starting up, wait for it and select Reconnect.
+If you installed Orca in a custom location, choose its installation folder.
+If the problem persists, update Orca.
+
+Local data
+Saved history includes conversation titles and task status. Keep it private.
+Windows   %LOCALAPPDATA%\io.orcaboard.desktop
+macOS     ~/Library/Application Support/io.orcaboard.desktop
+
+Licenses
+See LICENSE.txt for Orca Board and THIRD-PARTY.txt for dependency notices
+and links to the corresponding MPL 2.0 source packages.

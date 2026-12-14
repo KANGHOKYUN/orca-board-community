@@ -1,0 +1,157 @@
+/* Studio scrolls inside its panels. Keep the same gutter as the longer overview
+   on systems with a fixed scrollbar so the right-hand controls stay put. */
+:root { scrollbar-gutter: stable; scrollbar-width: auto; }
+
+/* Both entry points use this full-width row, independent of the canvas width. */
+.board-header {
+  --input: #ffffff24;
+  --border: #ffffff1c;
+  --secondary: #202930;
+  --muted-foreground: #aab7c4;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: none;
+  box-sizing: border-box;
+  min-height: 49px;
+  padding: 8px 16px;
+  border-bottom: 1px solid #232c34;
+  background: #0f1317;
+  color: #edf2f3;
+  font: 14px/20px 'Pretendard Variable', Pretendard, system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: normal;
+}
+.board-identity, .board-brand, .board-swap, .board-actions, .board-header .btn, #refresh-now {
+  display: flex;
+  align-items: center;
+  flex: none;
+  white-space: nowrap;
+}
+.board-header :is(button, a):focus-visible { outline: 2px solid #80e4d3; outline-offset: 2px; }
+.board-identity { gap: 10px; }
+.board-brand {
+  width: 151px; height: 32px; padding: 0; border: 0; background: transparent; cursor: pointer;
+  font: inherit; font-size: 19px; font-weight: 730; letter-spacing: -.045em; color: #f5f9fa;
+}
+.board-brand img { width: 30px; height: 30px; margin-right: 8px; }
+.board-brand span { margin-left: 6px; font-size: 16px; color: #acbbc7; font-weight: 500; letter-spacing: -.025em; }
+.board-swap {
+  box-sizing: border-box; width: 100px; height: 30px; gap: 7px; justify-content: center;
+  border-radius: 7px; border: 1px solid #334049; background: #192127;
+  color: #e7f0f2; text-decoration: none; font-size: 13px; font-weight: 580;
+}
+.board-swap svg { color: #74e5cc; }
+.board-swap:hover { border-color: #68cdb7; background: #1a3332; }
+.board-actions { min-height: 32px; margin-left: auto; gap: 7px; }
+.board-actions > button, .board-header .btn {
+  border: 0; background: transparent; box-shadow: none; cursor: pointer;
+  border-radius: 6px; justify-content: center; height: 30px; padding: 0 6px; gap: 6px;
+  color: inherit; font: inherit; font-size: 13px; font-weight: 500;
+}
+.board-actions > button:not(.archive, .language-switch) { width: 30px; padding: 0; }
+.board-header #map-settings { font-size: 0; gap: 0; }
+.board-actions > button svg { width: 15px; height: 15px; }
+.board-actions .language-switch { width: 66px; font-size: 12px; }
+.board-actions > button:is(:hover, [aria-pressed=true]), .board-header .btn:hover { background: #ffffff12; }
+.board-actions > button:disabled { opacity: .55; cursor: default; }
+.board-actions .archive { gap: 6px; }
+.board-actions #clock { font-size: 12px; font-weight: 500; }
+.board-header .spin { animation: board-refresh 1s linear infinite; }
+@keyframes board-refresh { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .board-header .spin { animation: none; } }
+
+.bar-home {
+  position: relative; flex: 1 1 0; min-width: 0; container: usage / inline-size;
+}
+.bar-home nav { max-height: 60px; overflow: auto; }
+.bar-home .muted { color: var(--muted-foreground); }
+.bar-home .small { font-size: 12px; }
+.bar-home .hrow { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.bar-home .between { justify-content: space-between; }
+.bar-home svg { width: 14px; height: 14px; flex: none; }
+.bar-home .usage-trigger { overflow: hidden; max-width: 100%; }
+.bar-home .progress { display: flex; overflow: hidden; border-radius: 4px; }
+.bar-home .progress > i { flex: 1; }
+.bar-home .usage-row .progress { width: 100%; }
+/* The map header floats at 125. Keep settings and full-screen maps above this. */
+.bar-home:has(.usage-panel) { z-index: 200; }
+.bar-home .usage-trigger {
+  min-width: 0; flex-shrink: 1; gap: 12px; padding-inline: 6px; font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+.bar-home .usage-trigger[aria-expanded=true] { background: var(--secondary); }
+.usage-trigger > svg { color: var(--muted-foreground); }
+.usage-trigger[aria-expanded=true] > svg { transform: rotate(180deg); }
+.usage-label, .usage-provider, .usage-summary { display: inline-flex; align-items: center; gap: 7px; }
+.usage-label { color: var(--muted-foreground); }
+.usage-provider { min-width: 0; }
+.usage-provider + .usage-provider { padding-left: 12px; border-left: 1px solid var(--input); }
+.usage-summary + .usage-summary { margin-left: 6px; }
+.usage-summary .progress { width: 52px; }
+.bar-home .progress { height: 5px; background: #ffffff1a; }
+.bar-home .progress > i { background: #64d6b0; }
+.bar-home [data-high=true] .progress > i { background: #f1b767; }
+.bar-home [data-high=true] b, .usage-error { color: #f1c185; }
+.usage-reset, .usage-error { font-size: 12px; }
+.card.usage-panel {
+  display: flex; flex-direction: column; background: #161e25; color: #edf2f3; border-radius: 12px;
+  position: absolute; left: 0; top: calc(100% + 8px); width: min(368px, 100vw - 32px);
+  max-height: calc(100dvh - 80px); overflow-y: auto; overscroll-behavior: contain;
+  padding: 14px 16px 16px; gap: 12px; border: 1px solid var(--input);
+  box-shadow: 0 12px 38px #0008; font-variant-numeric: tabular-nums;
+}
+.usage-panel h2 { margin: 0; font-size: 16px; font-weight: 600; }
+.usage-panel header .hrow { gap: 2px; }
+.usage-panel header .btn { padding: 0 6px; }
+.usage-panel p { color: var(--muted-foreground); margin: -8px 0 0; font-size: 12px; }
+.usage-panel section { border-top: 1px solid var(--border); padding-top: 12px; }
+.usage-row { margin-top: 8px; font-size: 13px; }
+.usage-row b { margin-left: 3px; }
+.usage-row .progress { margin: 6px 0 4px; }
+@container usage (max-width: 800px) { .usage-provider + .usage-provider { display: none; } }
+@container usage (max-width: 544px) {
+  .usage-reset, .usage-summary + .usage-summary { display: none; }
+}
+@container usage (max-width: 416px) {
+  .bar-home .usage-trigger, .usage-provider, .usage-summary { gap: 6px; }
+  .usage-summary .progress { width: 40px; }
+  .usage-label svg { display: none; }
+}
+@container usage (max-width: 336px) { .usage-summary .progress { display: none; } }
+@container usage (max-width: 224px) {
+  .usage-label, .usage-provider .truncate { display: none; }
+}
+@container usage (max-width: 130px) {
+  .usage-provider, .usage-trigger > svg { display: none; }
+  .usage-label { display: inline-flex; }
+}
+@media (max-width: 1050px) {
+  .board-header { gap: 8px; padding-inline: 12px; }
+  .board-actions { gap: 4px; }
+  .board-actions #clock, .board-actions .sync time { display: none; }
+}
+@media (max-width: 800px) {
+  .board-header { display: grid; grid-template-columns: auto minmax(0, 1fr); row-gap: 5px; }
+  .board-actions, .board-header .warn { grid-column: 1 / -1; }
+  .board-actions { width: 100%; justify-content: flex-end; }
+  .board-actions :is(.tabs, .archive) { margin-right: auto; }
+  .board-actions #clock { display: inline-flex; }
+  .board-brand { width: 125px; font-size: 16px; }
+  .board-brand img { width: 24px; height: 24px; margin-right: 5px; }
+  .board-brand span { font-size: 14px; margin-left: 4px; }
+  .board-swap { width: 94px; }
+  .bar-home .card.usage-panel { position: fixed; top: 48px; left: 12px; width: min(368px, 100vw - 24px); }
+}
+@media (max-width: 560px) {
+  .board-header { padding-inline: 10px; }
+  .board-identity { gap: 7px; }
+  .board-actions #clock, .board-actions .sync { display: none; }
+  .board-actions .language-switch { width: 50px; }
+  .board-actions .tab { font-size: 12px; padding-inline: 5px; gap: 4px; }
+}
+@media (max-width: 370px) {
+  .board-brand { width: 97px; font-size: 0; }
+  .board-brand img { margin-right: 0; }
+  .board-actions { gap: 2px; }
+}

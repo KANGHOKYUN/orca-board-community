@@ -1,0 +1,35 @@
+.reef[data-habitat] .reef-ocean{height:clamp(540px,50cqw,720px)}
+@container(min-width:651px){
+  .reef[data-habitat=deep]:not(.habitat-large) .reef-ocean{height:clamp(540px,74dvh,780px)}
+}
+.reef[data-habitat] .reef-reef{touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab;outline-offset:-4px}
+.reef[data-habitat] .reef-reef:focus-visible{outline:1px solid #c9fff4}
+.reef[data-habitat] .reef-reef .reef-fauna{touch-action:none}
+.reef[data-habitat] .habitat-worker{
+  position:absolute;top:-16px;left:-16px;width:32px;height:32px;pointer-events:none;z-index:2;
+  border:1px solid #fff6cbe0;border-radius:50%;box-shadow:0 0 13px #ffe39985,inset 0 0 11px #ffecaf57;
+  background:radial-gradient(circle,#fffde780 0%,#ffe8a424 40%,transparent 70%)
+}
+.reef-reef:has([aria-pressed=true]) .reef-fauna[aria-pressed=false][data-hot=false]{opacity:.64}
+.reef[data-habitat] .reef-fauna[data-background=true]:not([aria-pressed=true],[data-hot=true],:focus-visible) span{opacity:.6}
+.reef[data-habitat] .reef-fauna[aria-pressed=true]::before{
+  content:"";position:absolute;inset:-52%;pointer-events:none;
+  background:radial-gradient(ellipse,transparent 20%,color-mix(in srgb,var(--tint) 13%,transparent) 42%,transparent 70%);
+  mix-blend-mode:screen
+}
+.reef[data-habitat] .reef-reef[data-dragging=true],.reef[data-habitat] .reef-reef[data-dragging=true] .reef-fauna{cursor:grabbing}
+.reef[data-habitat] .reef-ocean .habitat-tools{position:absolute;inset:14px 14px auto auto;display:flex;align-items:center;gap:2px;z-index:117;background:#02122599;backdrop-filter:blur(10px);border:1px solid #e4f9ff2b;border-radius:12px;padding:3px;color:#c7ecf1;box-shadow:0 3px 16px #0002}
+.reef[data-habitat] .habitat-tools button{width:29px;height:28px;border-radius:8px;display:grid;place-items:center}
+.reef[data-habitat] .habitat-tools button:hover{background:#aae8ff2b;color:white}
+.reef .habitat-hint{display:flex;align-items:center;gap:6px;margin-inline:7px 5px;padding-right:12px;border-right:1px solid #ffffff30;font-size:12px}
+.reef .habitat-zoom{font-size:12px;min-width:34px;text-align:center}
+.reef.habitat-large{position:fixed!important;inset:0;z-index:1200;border-radius:0;overflow:auto}
+.reef.habitat-large .reef-main{display:flex;flex:1;flex-direction:column}
+.reef.habitat-large .reef-main>.reef-ocean{flex:1;height:auto;min-height:320px}
+body:has(.habitat-large){overflow:hidden}
+@container(max-width:650px){
+  .reef[data-habitat] .reef-ocean{height:clamp(454px,97cqw,542px)}
+  .reef .habitat-hint{display:none}
+  .reef[data-habitat] .reef-ocean .habitat-tools{top:8px;right:8px}
+  .reef .habitat-tools button{min-height:31px}
+}
