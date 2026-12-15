@@ -26,7 +26,7 @@ export default defineConfig(({ mode }) => ({
   build: {
     outDir: mode === 'desktop' ? 'dist-desktop' : 'dist',
     rollupOptions: {
-      input: mode === 'desktop' ? 'index.html' : { index: 'index.html', studio: 'studio.html' },
+      input: { index: 'index.html', studio: 'studio.html' },
     },
     assetsInlineLimit: 2048,
   },

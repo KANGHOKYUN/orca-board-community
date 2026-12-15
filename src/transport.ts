@@ -2,7 +2,8 @@ import { invoke } from '@tauri-apps/api/core'
 import type { OverviewPacket, UsagePacket } from './overview/schema'
 
 export const desktop = import.meta.env?.MODE === 'desktop'
-export const overviewUrl = '/overview'
+export const overviewUrl = desktop ? '/' : '/overview'
+export const studioUrl = desktop ? '/studio.html' : '/studio'
 export const logoUrl = '/orca.svg'
 
 export function linkedRun(search: string) {

@@ -3,7 +3,7 @@ import { ArrowLeftRight, RefreshCw } from 'lucide-react'
 import { LanguageSwitch } from './LanguageSwitch'
 import { localizedPath, t } from './i18n'
 import { AccountUsage, useAccountUsage } from './overview/AccountUsage'
-import { desktop, logoUrl, overviewUrl } from './transport'
+import { logoUrl, overviewUrl, studioUrl } from './transport'
 import './board-header.css'
 
 type HeaderProps = {
@@ -31,12 +31,10 @@ export function BoardHeader({ view, onHome, onRefresh, refreshing, busy, breadcr
           aria-label={studio ? t('Orca Studio 전체 맵', 'Orca Studio map') : t('Orca 개요 홈', 'Orca Overview home')}>
           <img src={logoUrl} alt="" />Orca<span>{studio ? 'Studio' : overview}</span>
         </button>
-        {!desktop && (
-          <a className="board-swap" href={localizedPath(studio ? overviewUrl : '/studio')} title={swap} aria-label={swap}>
-            <ArrowLeftRight size={15} aria-hidden />
-            {studio ? overview : 'Studio'}
-          </a>
-        )}
+        <a className="board-swap" href={localizedPath(studio ? overviewUrl : studioUrl)} title={swap} aria-label={swap}>
+          <ArrowLeftRight size={15} aria-hidden />
+          {studio ? overview : 'Studio'}
+        </a>
       </div>
       <div className="bar-home">{breadcrumb ?? <AccountUsage {...usage} />}</div>
       {warning}

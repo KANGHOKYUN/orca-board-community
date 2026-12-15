@@ -122,3 +122,16 @@ fn main() {
         .run(context)
         .expect("Orca Board");
 }
+
+#[cfg(test)]
+mod tests {
+    use tauri::{Assets, Context, Wry, utils::assets::AssetKey};
+
+    #[test]
+    fn desktop_bundle_embeds_overview_and_studio_pages() {
+        let context: Context<Wry> = tauri::generate_context!();
+        let assets = context.assets();
+        assert!(assets.get(&AssetKey::from("index.html")).is_some());
+        assert!(assets.get(&AssetKey::from("studio.html")).is_some());
+    }
+}

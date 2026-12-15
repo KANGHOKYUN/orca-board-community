@@ -5,9 +5,12 @@ import './studio.css'
 import './studio-panel.css'
 import App from './App'
 import { observe } from './state'
+import { desktop } from './transport'
+import { handleWindowKey } from './desktop/window'
 import { t } from './i18n'
 
-document.title = t('Orca Studio · 전체 관제', 'Orca Studio · Dashboard')
+if (!desktop) document.title = t('Orca Studio · 전체 관제', 'Orca Studio · Dashboard')
+if (desktop) window.addEventListener('keydown', handleWindowKey)
 createRoot(document.getElementById('root')!).render(
   <MotionConfig reducedMotion="user">
     <App />

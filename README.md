@@ -29,7 +29,7 @@ See the [installation guide](INSTALL.en.txt) for connection help and local histo
 - Switch between the current and archived workspaces. Filter by activity or press `/` to search for a workspace, conversation, run, worktree or worker.
 - Hover over a map item for a preview. Select it to expand its work structure. Select a running item to locate it on the map. Press Escape to go back.
 - Open Overview settings to change the map theme and motion. Replay recorded activity to see how work changed over time.
-- In the browser, open [Studio](http://orch.localhost:8765/studio) for a list with each workspace and its work aligned on the same row.
+- Select **Studio** in the header (or open [Studio](http://orch.localhost:8765/studio) in the browser) for a list with each workspace and its work aligned on the same row.
 
 ## Build from source
 
